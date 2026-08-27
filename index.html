@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Katia Gonzaga — Nutricionista</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --oat:#F6F2EA;
+    --oat-deep:#EEE7D9;
+    --ink:#26261F;
+    --ink-soft:#54523F;
+    --forest:#26402F;
+    --forest-deep:#182A1E;
+    --forest-mist:#DDE6DC;
+    --gold:#B8863E;
+    --gold-soft:#E4C88F;
+    --cream:#FBF8F2;
+    --line:rgba(38,38,31,0.12);
+    --shadow: 0 30px 60px -30px rgba(24,42,30,0.35);
+    --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+    --sans: "Manrope", "Segoe UI", sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--oat);
+    color:var(--ink);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.5;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+  section{position:relative;}
+  .eyebrow{
+    font-family:var(--sans);
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-size:12px;
+  }
+  h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;letter-spacing:-0.01em;}
+  p{margin:0;}
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:16px 28px;
+    border-radius:999px;
+    font-family:var(--sans);
+    font-weight:700;
+    font-size:15px;
+    text-decoration:none;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-gold{background:var(--gold);color:var(--forest-deep);box-shadow:0 14px 30px -12px rgba(184,134,62,0.55);}
+  .btn-gold:hover{background:var(--gold-soft);}
+  .btn-ghost{background:transparent;color:var(--cream);border-color:rgba(251,248,242,0.4);}
+  .btn-ghost:hover{background:rgba(251,248,242,0.1);border-color:rgba(251,248,242,0.7);}
+  .btn-forest{background:var(--forest);color:var(--cream);box-shadow:0 14px 30px -14px rgba(24,42,30,0.5);}
+  .btn-forest:hover{background:var(--forest-deep);}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;top:0;z-index:40;
+    background:rgba(246,242,234,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:16px;padding-bottom:16px;}
+  .nav-brand{font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:0.01em;}
+  .nav-brand span{color:var(--gold);}
+  .nav-links{display:flex;gap:28px;font-size:14px;font-weight:600;}
+  .nav-links a{text-decoration:none;color:var(--ink-soft);transition:color .2s ease;}
+  .nav-links a:hover{color:var(--forest);}
+  .nav-cta{display:flex;}
+  @media (max-width:860px){ .nav-links{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:radial-gradient(120% 140% at 8% -10%, #33513C 0%, var(--forest) 42%, var(--forest-deep) 100%);
+    color:var(--cream);
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.05fr 0.85fr;
+    gap:56px;
+    align-items:center;
+    padding-top:88px;
+    padding-bottom:70px;
+  }
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(251,248,242,0.08);
+    border:1px solid rgba(228,200,143,0.35);
+    color:var(--gold-soft);
+    padding:8px 16px;border-radius:999px;
+    font-size:12.5px;font-weight:700;letter-spacing:.02em;
+    margin-bottom:26px;
+  }
+  .hero-kicker{color:var(--gold-soft);font-family:var(--sans);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:12.5px;margin-bottom:14px;}
+  .hero h1{
+    font-size:clamp(34px,4.6vw,54px);
+    line-height:1.06;
+    color:var(--cream);
+  }
+  .hero-name{
+    font-family:var(--serif);
+    font-size:15px;
+    letter-spacing:.02em;
+    color:rgba(251,248,242,0.75);
+    margin-bottom:6px;
+  }
+  .hero-name b{color:var(--cream);font-weight:600;}
+  .hero-sub{
+    margin-top:22px;
+    font-size:17px;
+    color:rgba(251,248,242,0.82);
+    max-width:480px;
+    line-height:1.65;
+  }
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px;}
+  .hero-art{
+    position:relative;
+    aspect-ratio:4/5;
+    border-radius:26px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    border:1px solid rgba(228,200,143,0.25);
+  }
+  .hero-art img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;}
+  .hero-art::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(24,42,30,0) 45%, rgba(24,42,30,0.55) 100%);
+  }
+  .hero-art-tag{
+    position:absolute;left:18px;bottom:18px;z-index:2;
+    background:rgba(251,248,242,0.94);
+    color:var(--forest-deep);
+    padding:10px 16px;border-radius:14px;
+    font-size:12.5px;font-weight:700;
+    display:flex;align-items:center;gap:8px;
+  }
+  @media (max-width:860px){
+    .hero .wrap{grid-template-columns:1fr;padding-top:52px;}
+    .hero-art{max-width:320px;margin:0 auto;order:-1;}
+  }
+
+  /* ---------- OBJETIVOS ---------- */
+  .objetivos{padding:96px 0 100px;}
+  .section-head{max-width:640px;margin:0 auto 52px;text-align:center;}
+  .section-head .eyebrow{color:var(--gold);margin-bottom:14px;}
+  .section-head h2{font-size:clamp(28px,3.4vw,38px);color:var(--forest-deep);}
+  .section-head p{margin-top:16px;color:var(--ink-soft);font-size:16px;line-height:1.6;}
+
+  .obj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .obj-card{
+    background:var(--cream);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:34px 28px 30px;
+    cursor:pointer;
+    transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    display:flex;flex-direction:column;
+    gap:16px;
+  }
+  .obj-card:hover, .obj-card.active{
+    transform:translateY(-6px);
+    box-shadow:0 24px 44px -24px rgba(24,42,30,0.35);
+    border-color:var(--gold-soft);
+  }
+  .obj-card.active{background:var(--forest);}
+  .obj-card.active .obj-title, .obj-card.active .obj-text{color:var(--cream);}
+  .obj-card.active .obj-more{color:var(--gold-soft);}
+  .obj-icon{
+    width:46px;height:46px;border-radius:12px;
+    background:var(--forest-mist);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .obj-card.active .obj-icon{background:rgba(251,248,242,0.14);}
+  .obj-title{font-family:var(--serif);font-size:20px;font-weight:600;color:var(--forest-deep);}
+  .obj-text{color:var(--ink-soft);font-size:14.5px;line-height:1.6;}
+  .obj-more{font-weight:700;font-size:13.5px;color:var(--forest);display:flex;align-items:center;gap:6px;margin-top:auto;}
+
+  .obj-preview{
+    max-width:640px;margin:40px auto 0;
+    background:var(--forest-deep);
+    border-radius:18px;
+    padding:20px 22px;
+    display:flex;align-items:center;gap:14px;
+    color:var(--cream);
+    opacity:0;transform:translateY(10px);
+    transition:opacity .35s ease, transform .35s ease;
+  }
+  .obj-preview.show{opacity:1;transform:translateY(0);}
+  .obj-preview-icon{
+    width:38px;height:38px;border-radius:50%;background:#25D366;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .obj-preview-text{font-size:13.5px;line-height:1.5;color:rgba(251,248,242,0.85);}
+  .obj-preview-text b{color:var(--gold-soft);}
+  @media (max-width:860px){ .obj-grid{grid-template-columns:1fr;} }
+
+  /* ---------- SOBRE ---------- */
+  .sobre{background:var(--oat-deep);padding:100px 0;}
+  .sobre .wrap{display:grid;grid-template-columns:0.62fr 1fr;gap:64px;align-items:center;}
+  .sobre-photo{
+    border-radius:22px;overflow:hidden;
+    box-shadow:var(--shadow);
+    aspect-ratio:4/5;
+  }
+  .sobre-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;}
+  .sobre-copy .eyebrow{color:var(--gold);margin-bottom:16px;}
+  .sobre-copy h2{font-size:clamp(26px,3.2vw,34px);color:var(--forest-deep);margin-bottom:22px;}
+  .sobre-copy .lead{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--forest);line-height:1.55;margin-bottom:20px;}
+  .sobre-copy p.body{color:var(--ink-soft);font-size:15.5px;line-height:1.75;margin-bottom:14px;}
+  .sobre-facts{
+    margin-top:28px;
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  .sobre-fact{
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:16px 18px;
+    background:var(--cream);
+  }
+  .sobre-fact .k{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);margin-bottom:6px;}
+  .sobre-fact .v{font-size:14.5px;color:var(--ink);font-weight:600;}
+  @media (max-width:860px){ .sobre .wrap{grid-template-columns:1fr;} .sobre-photo{max-width:320px;margin:0 auto;} }
+
+  /* ---------- COMO FUNCIONA ---------- */
+  .como{padding:100px 0;}
+  .steps{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+    border-radius:22px;overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .step{
+    background:var(--cream);
+    padding:36px 26px;
+    border-right:1px solid var(--line);
+    position:relative;
+  }
+  .step:last-child{border-right:none;}
+  .step:nth-child(even){background:#FDFBF7;}
+  .step-num{
+    font-family:var(--serif);font-size:34px;color:var(--gold);
+    font-weight:500;margin-bottom:18px;
+  }
+  .step-title{font-family:var(--serif);font-size:18px;font-weight:600;color:var(--forest-deep);margin-bottom:10px;}
+  .step-text{font-size:14px;color:var(--ink-soft);line-height:1.6;}
+  @media (max-width:860px){
+    .steps{grid-template-columns:1fr;}
+    .step{border-right:none;border-bottom:1px solid var(--line);}
+  }
+
+  /* ---------- AVALIACOES ---------- */
+  .aval{
+    background:var(--forest-deep);
+    padding:100px 0;
+    color:var(--cream);
+  }
+  .aval .section-head .eyebrow{color:var(--gold-soft);}
+  .aval .section-head h2{color:var(--cream);}
+  .aval .section-head p{color:rgba(251,248,242,0.72);}
+  .aval-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .aval-card{
+    background:rgba(251,248,242,0.05);
+    border:1px solid rgba(228,200,143,0.2);
+    border-radius:18px;
+    padding:28px 26px;
+    display:flex;flex-direction:column;gap:16px;
+  }
+  .stars{color:var(--gold-soft);font-size:15px;letter-spacing:2px;}
+  .aval-quote{font-family:var(--serif);font-style:italic;font-size:15.5px;line-height:1.65;color:rgba(251,248,242,0.92);}
+  .aval-who{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:6px;}
+  .aval-avatar{
+    width:34px;height:34px;border-radius:50%;
+    background:var(--forest);color:var(--gold-soft);
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-size:14px;font-weight:600;
+  }
+  .aval-name{font-size:13.5px;font-weight:700;}
+  .aval-tag{font-size:11.5px;color:rgba(251,248,242,0.55);}
+  .aval-foot{
+    margin-top:44px;
+    display:flex;align-items:center;justify-content:center;gap:18px;
+    flex-wrap:wrap;
+  }
+  .aval-foot .stars{font-size:20px;}
+  .aval-count{font-size:14px;color:rgba(251,248,242,0.75);}
+  @media (max-width:860px){ .aval-grid{grid-template-columns:1fr;} }
+
+  /* ---------- PARA QUEM ---------- */
+  .paraquem{padding:100px 0;}
+  .pq-box{
+    background:var(--cream);
+    border:1px solid var(--line);
+    border-radius:24px;
+    padding:56px;
+    display:grid;grid-template-columns:0.8fr 1fr;gap:50px;align-items:center;
+  }
+  .pq-box h2{font-size:clamp(24px,3vw,30px);color:var(--forest-deep);line-height:1.25;}
+  .pq-list{display:flex;flex-direction:column;gap:16px;}
+  .pq-item{display:flex;align-items:flex-start;gap:14px;font-size:15.5px;color:var(--ink);}
+  .pq-check{
+    width:24px;height:24px;border-radius:50%;
+    background:var(--forest-mist);color:var(--forest);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    font-size:13px;font-weight:800;margin-top:2px;
+  }
+  @media (max-width:860px){ .pq-box{grid-template-columns:1fr;padding:36px 26px;} }
+
+  /* ---------- CTA ---------- */
+  .cta{
+    background:linear-gradient(135deg, var(--forest) 0%, var(--forest-deep) 100%);
+    color:var(--cream);
+    padding:110px 0;
+    text-align:center;
+  }
+  .cta .eyebrow{color:var(--gold-soft);margin-bottom:18px;}
+  .cta h2{font-size:clamp(30px,4vw,44px);max-width:640px;margin:0 auto;color:var(--cream);}
+  .cta p{margin:22px auto 0;max-width:520px;color:rgba(251,248,242,0.8);font-size:16px;line-height:1.6;}
+  .cta-actions{margin-top:38px;display:flex;justify-content:center;}
+
+  /* ---------- LOCAL ---------- */
+  .local{padding:100px 0;}
+  .local .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  .local-card{
+    border:1px solid var(--line);border-radius:20px;
+    padding:34px;background:var(--cream);
+  }
+  .local-card .eyebrow{color:var(--gold);margin-bottom:14px;}
+  .local-card h3{font-family:var(--serif);font-size:22px;color:var(--forest-deep);margin-bottom:12px;}
+  .local-card p{color:var(--ink-soft);font-size:14.5px;line-height:1.7;}
+  @media (max-width:860px){ .local .wrap{grid-template-columns:1fr;} }
+
+  /* ---------- FAQ ---------- */
+  .faq{background:var(--oat-deep);padding:100px 0 120px;}
+  .faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px;}
+  .faq-item{
+    background:var(--cream);
+    border:1px solid var(--line);
+    border-radius:16px;
+    overflow:hidden;
+  }
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;cursor:pointer;
+    padding:22px 26px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    font-family:var(--sans);font-weight:700;font-size:15.5px;color:var(--forest-deep);
+  }
+  .faq-q .plus{
+    font-size:20px;color:var(--gold);transition:transform .25s ease;flex-shrink:0;
+    font-family:var(--serif);
+  }
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{
+    max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  .faq-a-in{padding:0 26px 22px;color:var(--ink-soft);font-size:14.5px;line-height:1.7;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--forest-deep);color:rgba(251,248,242,0.75);padding:56px 0 100px;}
+  .foot-grid{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:30px;}
+  .foot-brand{font-family:var(--serif);font-size:20px;color:var(--cream);margin-bottom:8px;}
+  .foot-role{font-size:13px;color:rgba(251,248,242,0.55);}
+  .foot-links{display:flex;gap:22px;font-size:13.5px;font-weight:600;flex-wrap:wrap;}
+  .foot-links a{text-decoration:none;color:rgba(251,248,242,0.75);}
+  .foot-links a:hover{color:var(--gold-soft);}
+  .foot-bottom{
+    margin-top:40px;padding-top:24px;border-top:1px solid rgba(251,248,242,0.12);
+    font-size:12px;color:rgba(251,248,242,0.45);line-height:1.7;
+  }
+
+  /* ---------- MOBILE STICKY CTA ---------- */
+  .sticky-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:50;
+    display:none;
+    padding:14px 16px calc(14px + env(safe-area-inset-bottom));
+    background:rgba(24,42,30,0.92);
+    backdrop-filter:blur(8px);
+    border-top:1px solid rgba(228,200,143,0.25);
+  }
+  .sticky-cta a{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    background:#25D366;color:#0b2b17;
+    font-weight:800;font-size:15px;
+    padding:14px;border-radius:14px;text-decoration:none;
+  }
+  @media (max-width:640px){ .sticky-cta{display:block;} body{padding-bottom:78px;} }
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap">
+    <div class="nav-brand">Katia <span>Gonzaga</span></div>
+    <div class="nav-links">
+      <a href="#objetivos">Objetivos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#como-funciona">Acompanhamento</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#faq">Dúvidas</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-forest" id="nav-wa" href="#" target="_blank" style="padding:11px 20px;font-size:13.5px;">Agendar consulta</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="hero-name"><b>Katia Gonzaga</b> — Nutricionista</div>
+      <div class="hero-badge">⭐ Uma das nutricionistas mais bem avaliadas da região no Google</div>
+      <h1>Transforme sua alimentação sem abrir mão da sua rotina.</h1>
+      <p class="hero-sub">Acompanhamento nutricional personalizado para emagrecimento, ganho de massa muscular e reeducação alimentar — construído em cima da sua realidade, não de um modelo pronto.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" id="hero-wa" href="#" target="_blank">Agendar minha consulta</a>
+        <a class="btn btn-ghost" href="#como-funciona">Conhecer o acompanhamento</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="assets/katia-foto.jpg" alt="Katia Gonzaga">
+      <div class="hero-art-tag">🏃‍♀️ Nutrição alinhada a uma vida ativa</div>
+    </div>
+  </div>
+</section>
+
+<!-- OBJETIVOS -->
+<section class="objetivos" id="objetivos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Ponto de partida</div>
+      <h2>Qual é o seu objetivo?</h2>
+      <p>Toque em um card — é o mesmo primeiro passo da conversa que a Katia já tem com você no WhatsApp.</p>
+    </div>
+    <div class="obj-grid">
+      <div class="obj-card reveal" data-objetivo="Emagrecimento" data-msg="Tenho como objetivo emagrecer.">
+        <div class="obj-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#26402F" stroke-width="1.8"><path d="M12 3c-1 3-4 4.5-4 8.5A4 4 0 0012 16a4 4 0 004-4.5C16 7.5 13 6 12 3z"/></svg>
+        </div>
+        <div class="obj-title">Emagrecimento</div>
+        <p class="obj-text">Estratégia alimentar personalizada para alcançar resultados de forma sustentável.</p>
+        <div class="obj-more">Saiba mais →</div>
+      </div>
+      <div class="obj-card reveal" data-objetivo="Ganho de massa muscular" data-msg="Tenho como objetivo ganhar massa muscular.">
+        <div class="obj-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#26402F" stroke-width="1.8"><path d="M6 9l1-3 3 1M18 9l-1-3-3 1M9 9a3 3 0 006 0M8 9c-2 2-2 6 0 8h8c2-2 2-6 0-8"/></svg>
+        </div>
+        <div class="obj-title">Ganho de massa muscular</div>
+        <p class="obj-text">Nutrição alinhada aos seus objetivos, rotina e treinamento.</p>
+        <div class="obj-more">Saiba mais →</div>
+      </div>
+      <div class="obj-card reveal" data-objetivo="Reeducação alimentar" data-msg="Tenho interesse em reeducação alimentar.">
+        <div class="obj-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#26402F" stroke-width="1.8"><path d="M12 21c4-2 7-6 7-11a7 7 0 10-14 0c0 5 3 9 7 11z"/></svg>
+        </div>
+        <div class="obj-title">Reeducação alimentar</div>
+        <p class="obj-text">Construa uma relação mais equilibrada com a alimentação e hábitos que possam ser mantidos.</p>
+        <div class="obj-more">Saiba mais →</div>
+      </div>
+    </div>
+    <div class="obj-preview" id="obj-preview">
+      <div class="obj-preview-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.4 5.1L2 22l5-1.4c1.4.8 3.1 1.3 5 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+      </div>
+      <div class="obj-preview-text">Mensagem pronta pro WhatsApp: <b id="obj-preview-msg">"Tenho como objetivo emagrecer."</b> — é só confirmar no botão de agendamento.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="wrap">
+    <div class="sobre-photo reveal">
+      <img src="assets/katia-foto.jpg" alt="Katia Gonzaga">
+    </div>
+    <div class="sobre-copy reveal">
+      <div class="eyebrow">Quem cuida do seu acompanhamento</div>
+      <h2>Muito além de entregar uma dieta.</h2>
+      <p class="lead">"Meu objetivo é entender sua rotina, suas dificuldades e seus objetivos para construir uma estratégia alimentar que realmente faça sentido para você."</p>
+      <p class="body">Katia Gonzaga acompanha pacientes com foco em resultado real: alguém que também vive fora do consultório, que treina, trabalha e tem uma rotina — e que precisa de um plano que caiba nela, não o contrário.</p>
+      <div class="sobre-facts">
+        <div class="sobre-fact">
+          <div class="k">Avaliação</div>
+          <div class="v">5.0 ★ no Google (118 avaliações)</div>
+        </div>
+        <div class="sobre-fact">
+          <div class="k">Abordagem</div>
+          <div class="v">Plano individual, sem fórmula pronta</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="como" id="como-funciona">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">O processo</div>
+      <h2>Seu acompanhamento, passo a passo</h2>
+      <p>Para quem nunca consultou uma nutricionista: é exatamente assim que a jornada acontece.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">Avaliação inicial</div>
+        <p class="step-text">Entendemos seus objetivos, rotina, alimentação e principais dificuldades.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">Estratégia personalizada</div>
+        <p class="step-text">O planejamento é desenvolvido de acordo com suas necessidades e sua realidade.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">Acompanhamento</div>
+        <p class="step-text">Evolução e ajustes da estratégia ao longo de todo o processo.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-title">Resultados sustentáveis</div>
+        <p class="step-text">O objetivo é construir hábitos que façam sentido também no longo prazo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVALIACOES -->
+<section class="aval" id="avaliacoes">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Prova social</div>
+      <h2>Resultados que também aparecem nas avaliações</h2>
+      <p>Avaliações reais de pacientes da Katia no Google.</p>
+    </div>
+    <div class="aval-grid">
+      <div class="aval-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="aval-quote">"Excelente atendimento! A nutricionista foi muito atenciosa, explicou tudo com clareza e montou um plano alimentar de acordo com os meus objetivos e minha rotina. Me senti muito bem acolhido e confiante durante a consulta."</p>
+        <div class="aval-who">
+          <div class="aval-avatar">E</div>
+          <div>
+            <div class="aval-name">Edgar Vitor</div>
+            <div class="aval-tag">Avaliação no Google · 1 mês atrás</div>
+          </div>
+        </div>
+      </div>
+      <div class="aval-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="aval-quote">"É com grande admiração que reconheço o trabalho da nutricionista Sra. Kátia Gonzaga, cuja dedicação vai muito além da elaboração de planos alimentares. Sua atuação é marcada por uma visão integral da saúde."</p>
+        <div class="aval-who">
+          <div class="aval-avatar">F</div>
+          <div>
+            <div class="aval-name">Fernando D. Martnis</div>
+            <div class="aval-tag">Avaliação no Google · 4 meses atrás</div>
+          </div>
+        </div>
+      </div>
+      <div class="aval-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="aval-quote">"Excelente profissional! Dieta muito bem montada, foi prática para o meu dia a dia e focada no meu objetivo. Explicou tudo, tirou minhas dúvidas e o acompanhamento foi ótimo."</p>
+        <div class="aval-who">
+          <div class="aval-avatar">H</div>
+          <div>
+            <div class="aval-name">Henrique Almeida</div>
+            <div class="aval-tag">Avaliação no Google · 3 meses atrás</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="aval-foot">
+      <span class="stars">★★★★★</span>
+      <span class="aval-count">118 avaliações no Google</span>
+      <a class="btn btn-ghost" href="https://www.google.com/search?q=katia+gonzaga+nutricionista" target="_blank" style="padding:10px 20px;font-size:13.5px;">Ver avaliações</a>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM -->
+<section class="paraquem">
+  <div class="wrap">
+    <div class="pq-box reveal">
+      <h2>Esse acompanhamento pode ser para você que...</h2>
+      <div class="pq-list">
+        <div class="pq-item"><div class="pq-check">✓</div>Quer emagrecer sem depender de dietas extremamente restritivas</div>
+        <div class="pq-item"><div class="pq-check">✓</div>Busca ganhar massa muscular</div>
+        <div class="pq-item"><div class="pq-check">✓</div>Quer melhorar sua alimentação</div>
+        <div class="pq-item"><div class="pq-check">✓</div>Tem dificuldade em manter uma rotina alimentar</div>
+        <div class="pq-item"><div class="pq-check">✓</div>Quer acompanhamento profissional durante o processo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap">
+    <div class="eyebrow reveal">Vamos começar</div>
+    <h2 class="reveal">Seu objetivo começa com o primeiro passo.</h2>
+    <p class="reveal">Conte para a Katia o que você busca e receba as orientações para iniciar seu acompanhamento.</p>
+    <div class="cta-actions reveal">
+      <a class="btn btn-gold" id="cta-wa" href="#" target="_blank">Quero iniciar meu acompanhamento</a>
+    </div>
+  </div>
+</section>
+
+<!-- LOCAL -->
+<section class="local">
+  <div class="wrap">
+    <div class="local-card reveal">
+      <div class="eyebrow">Formato</div>
+      <h3>Atendimento presencial e online</h3>
+      <p>O acompanhamento pode acontecer no formato que fizer mais sentido para a sua rotina — presencial ou por videochamada. Endereço, mapa e disponibilidade de horários ficam disponíveis diretamente pelo WhatsApp.</p>
+    </div>
+    <div class="local-card reveal">
+      <div class="eyebrow">Onde encontrar</div>
+      <h3>Instagram e Google</h3>
+      <p>Acompanhe rotina, conteúdos e bastidores do trabalho da Katia no Instagram, e confira as avaliações completas de pacientes no perfil do Google.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Dúvidas frequentes</div>
+      <h2>Perguntas frequentes</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q">Como funciona a primeira consulta? <span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-in">Na primeira consulta, a Katia entende seu histórico, sua rotina, seus objetivos e principais dificuldades para montar a base da sua estratégia alimentar.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">O acompanhamento é presencial ou online? <span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-in">Os dois formatos estão disponíveis. Você escolhe o que fizer mais sentido para sua rotina — os detalhes são combinados diretamente com a Katia.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Preciso levar exames? <span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-in">Se você já tiver exames recentes, pode levá-los para enriquecer a avaliação inicial — mas não é um pré-requisito para começar o acompanhamento.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Como faço para agendar? <span class="plus">+</span></button>
+        <div class="faq-a"><div class="faq-a-in">É só clicar em qualquer botão de agendamento da página — você será direcionado para o WhatsApp da Katia com uma mensagem já pronta.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Katia Gonzaga</div>
+        <div class="foot-role">Nutricionista</div>
+      </div>
+      <div class="foot-links">
+        <a href="https://www.instagram.com/katia.gonzagas" target="_blank">Instagram</a>
+        <a href="#" id="foot-wa" target="_blank">WhatsApp</a>
+        <a href="https://www.google.com/search?q=katia+gonzaga+nutricionista" target="_blank">Google</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      Este conteúdo tem caráter informativo e não substitui uma consulta profissional. Resultados variam de pessoa para pessoa.<br>
+      © 2026 Katia Gonzaga. Prévia de site — versão de apresentação.
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a id="sticky-wa" href="#" target="_blank">💬 Agendar consulta</a>
+</div>
+
+<script>
+  const PHONE = "5511977125193";
+  const BASE_MSG = "Olá, Katia! Conheci seu trabalho pelo site e gostaria de saber mais sobre o acompanhamento nutricional.";
+
+  function waLink(msg){
+    return "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(msg);
+  }
+
+  function setAllLinks(msg){
+    document.querySelectorAll('#nav-wa,#hero-wa,#cta-wa,#foot-wa,#sticky-wa').forEach(function(el){
+      el.href = waLink(msg);
+    });
+  }
+  setAllLinks(BASE_MSG);
+
+  const preview = document.getElementById('obj-preview');
+  const previewMsg = document.getElementById('obj-preview-msg');
+  document.querySelectorAll('.obj-card').forEach(function(card){
+    card.addEventListener('click', function(){
+      document.querySelectorAll('.obj-card').forEach(function(c){ c.classList.remove('active'); });
+      card.classList.add('active');
+      const extra = card.getAttribute('data-msg');
+      previewMsg.textContent = '"' + extra + '"';
+      preview.classList.add('show');
+      const fullMsg = BASE_MSG + " " + extra;
+      setAllLinks(fullMsg);
+    });
+  });
+
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i){
+        i.classList.remove('open');
+        i.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(function(el){ io.observe(el); });
+</script>
+
+</body>
+</html>
